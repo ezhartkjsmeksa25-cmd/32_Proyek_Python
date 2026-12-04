@@ -232,14 +232,7 @@ class EduDocApp(ctk.CTk):
             messagebox.showwarning("Peringatan", "Pilih file gambar terlebih dahulu!")
             return
 
-        fmt = self.combo_format.get().lower()
-        ext = ".jpg" if fmt == "jpeg" else ".png"
-        ftype = [("JPEG File", "*.jpg")] if fmt == "jpeg" else [("PNG File", "*.png")]
-
-        save_path = filedialog.asksaveasfilename(defaultextension=ext, filetypes=ftype)
-        if not save_path:
-            return
-
+        # 1. Validasi ukuran resize DULU sebelum membuka jendela Save As
         resize_dim = None
         if self.chk_resize.get() == 1:
             try:
@@ -250,6 +243,15 @@ class EduDocApp(ctk.CTk):
                 messagebox.showerror("Error", "Nilai Width dan Height harus berupa angka valid!")
                 return
 
+        # 2. Baru buka jendela Save As jika input sudah valid
+        fmt = self.combo_format.get().lower()
+        ext = ".jpg" if fmt == "jpeg" else ".png"
+        ftype = [("JPEG File", "*.jpg")] if fmt == "jpeg" else [("PNG File", "*.png")]
+
+        save_path = filedialog.asksaveasfilename(defaultextension=ext, filetypes=ftype)
+        if not save_path:
+            return
+
         try:
             process_image(
                 input_path=self.selected_image_path,
@@ -259,7 +261,6 @@ class EduDocApp(ctk.CTk):
                 resize_dim=resize_dim
             )
             self.status_label.configure(text="Status: Image Saved!")
-            # LANGKAH 2: Pemanggilan fungsi buka folder
             self.notify_and_open_folder("Gambar berhasil diproses dan disimpan!", save_path)
         except Exception as e:
             messagebox.showerror("Error", f"Gagal memproses gambar:\n{str(e)}")
