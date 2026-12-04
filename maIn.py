@@ -238,6 +238,9 @@ class EduDocApp(ctk.CTk):
             try:
                 w = int(self.entry_width.get())
                 h = int(self.entry_height.get())
+                if w <= 0 or h <= 0:
+                    messagebox.showerror("Error", "Width dan Height harus lebih besar dari  angaka 0!")
+                    return
                 resize_dim = (w, h)
             except ValueError:
                 messagebox.showerror("Error", "Nilai Width dan Height harus berupa angka valid!")
